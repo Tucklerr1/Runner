@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://bkb16gm4f73x5"]
+
+[ext_resource type="Script" uid="uid://bkssp4oyo0btg" path="res://menu.gd" id="1_mae5d"]
+[ext_resource type="Texture2D" uid="uid://d37acvk064kyv" path="res://background.png" id="1_ouk20"]
+[ext_resource type="FontFile" uid="uid://dx5a7vkgv8kc2" path="res://PressStart2P-Regular.ttf" id="2_mae5d"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4hy44"]
+texture = ExtResource("1_ouk20")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4hy44"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ytr4m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l48gv"]
+bg_color = Color(0.16078432, 0.14509805, 0.62352943, 1)
+skew = Vector2(1090000, 0)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ecwwl"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kk3ma"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mae5d"]
+bg_color = Color(0.16078432, 0.14509805, 0.62352943, 1)
+
+[node name="Menu" type="Control" unique_id=698359508]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mae5d")
+
+[node name="Fundo" type="Panel" parent="." unique_id=576021919]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_4hy44")
+
+[node name="Título" type="Label" parent="." unique_id=691381769]
+layout_mode = 0
+offset_left = 174.0
+offset_top = 110.0
+offset_right = 990.0
+offset_bottom = 246.0
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_colors/font_shadow_color = Color(1, 1, 1, 0)
+theme_override_constants/shadow_offset_x = 10
+theme_override_constants/shadow_offset_y = 7
+theme_override_fonts/font = ExtResource("2_mae5d")
+theme_override_font_sizes/font_size = 136
+theme_override_styles/normal = SubResource("StyleBoxEmpty_4hy44")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_ytr4m")
+text = "Runner"
+
+[node name="Botões" type="VBoxContainer" parent="." unique_id=1663818198]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 502.0
+offset_right = 227.0
+offset_bottom = 646.0
+theme_override_constants/separation = 54
+
+[node name="Jogar" type="Button" parent="Botões" unique_id=891597640]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.87554705, 0.9271498, 0, 1)
+theme_override_fonts/font = ExtResource("2_mae5d")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_l48gv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_ecwwl")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kk3ma")
+text = "JOGAR"
+
+[node name="Sair" type="Button" parent="Botões" unique_id=419488495]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 0, 1)
+theme_override_fonts/font = ExtResource("2_mae5d")
+theme_override_font_sizes/font_size = 45
+theme_override_styles/normal = SubResource("StyleBoxFlat_mae5d")
+text = "SAIR"
+
+[connection signal="pressed" from="Botões/Jogar" to="." method="_on_jogar_pressed"]
+[connection signal="pressed" from="Botões/Sair" to="." method="_on_sair_pressed"]
