@@ -3,9 +3,78 @@
 [ext_resource type="Texture2D" uid="uid://d37acvk064kyv" path="res://background.png" id="1_evvns"]
 [ext_resource type="Script" uid="uid://by712q4hs4reh" path="res://jogo.gd" id="1_yq54j"]
 [ext_resource type="Texture2D" uid="uid://bygloovq2g08u" path="res://foreground.png" id="2_yq54j"]
+[ext_resource type="Texture2D" uid="uid://rgwps0ihhddh" path="res://middleground2.png" id="3_1ap6j"]
+[ext_resource type="Texture2D" uid="uid://drmrfhkj0f2tr" path="res://middleground1.png" id="4_qn35j"]
+[ext_resource type="Texture2D" uid="uid://bs0qpild3l5yh" path="res://player.png" id="6_8c340"]
+[ext_resource type="Script" uid="uid://brbi1ca14qb5e" path="res://jogador.gd" id="6_45nkh"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1ap6j"]
 size = Vector2(1152, 74)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_45nkh"]
+size = Vector2(58, 85)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ysdx3"]
+atlas = ExtResource("6_8c340")
+region = Rect2(0, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t8pok"]
+atlas = ExtResource("6_8c340")
+region = Rect2(48, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mtw28"]
+atlas = ExtResource("6_8c340")
+region = Rect2(96, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_orj5g"]
+atlas = ExtResource("6_8c340")
+region = Rect2(144, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_01kpq"]
+atlas = ExtResource("6_8c340")
+region = Rect2(192, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ka1p"]
+atlas = ExtResource("6_8c340")
+region = Rect2(240, 0, 48, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_45nkh"]
+atlas = ExtResource("6_8c340")
+region = Rect2(0, 48, 48, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_7rhuj"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ysdx3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t8pok")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mtw28")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_orj5g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_01kpq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ka1p")
+}],
+"loop": true,
+"name": &"default",
+"speed": 9.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_45nkh")
+}],
+"loop": true,
+"name": &"pular",
+"speed": 5.0
+}]
 
 [node name="Jogo" type="Node2D" unique_id=399733445]
 script = ExtResource("1_yq54j")
@@ -21,12 +90,24 @@ scale = Vector2(3.6000004, 3.1861112)
 texture = ExtResource("1_evvns")
 
 [node name="MeioAzul" type="Sprite2D" parent="." unique_id=538755249]
+position = Vector2(577, 324)
+scale = Vector2(3.59375, 3.5999997)
+texture = ExtResource("3_1ap6j")
 
 [node name="MeioAzul2" type="Sprite2D" parent="." unique_id=715743022]
+position = Vector2(1727.9999, 323.74997)
+scale = Vector2(3.6000004, 3.6027777)
+texture = ExtResource("3_1ap6j")
 
 [node name="MeioPreto" type="Sprite2D" parent="." unique_id=2107161643]
+position = Vector2(576, 324.00003)
+scale = Vector2(3.6, 3.6000004)
+texture = ExtResource("4_qn35j")
 
 [node name="MeioPreto2" type="Sprite2D" parent="." unique_id=1576979520]
+position = Vector2(1728, 324)
+scale = Vector2(3.6, 3.6)
+texture = ExtResource("4_qn35j")
 
 [node name="Chao" type="Sprite2D" parent="." unique_id=1618133954]
 position = Vector2(0, 534)
@@ -46,3 +127,22 @@ position = Vector2(1150, 588)
 [node name="CorpoChao" type="CollisionShape2D" parent="ChaoFisico" unique_id=782573507]
 position = Vector2(-574, 23)
 shape = SubResource("RectangleShape2D_1ap6j")
+
+[node name="Jogador" type="CharacterBody2D" parent="." unique_id=871352555]
+position = Vector2(579, 524)
+script = ExtResource("6_45nkh")
+
+[node name="Corpo" type="CollisionShape2D" parent="Jogador" unique_id=1286306151]
+position = Vector2(-6, 2.5)
+shape = SubResource("RectangleShape2D_45nkh")
+debug_color = Color(0, 0.6248743, 0.5280369, 0.41960785)
+
+[node name="Imagem" type="AnimatedSprite2D" parent="Jogador" unique_id=78820377]
+texture_filter = 1
+position = Vector2(-7.0000305, 16)
+scale = Vector2(3.8593755, 3.921875)
+sprite_frames = SubResource("SpriteFrames_7rhuj")
+animation = &"pular"
+autoplay = "default"
+
+[node name="GeradorObstaculos" type="Node2D" parent="." unique_id=1443566933]
